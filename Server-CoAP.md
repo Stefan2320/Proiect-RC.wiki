@@ -118,13 +118,13 @@ Aplicatia in mare ar trebui sa arate in felul urmator:
 [![254302996-633370941169627-454498036553564388-n.png](https://i.postimg.cc/vTnqPW60/254302996-633370941169627-454498036553564388-n.png)](https://postimg.cc/JH150HxX)
 
 Interfata aplicatiei va avea optiunea de a alege tipul de comunicare(Confirmable sau Non-Confirmable), clientul va trimite cererile in format JSON catre server unde acestea vor fi preluate si prelucrate, in acest sens serverul va suporta comenzile urmatoare de Linux:
- `cd` 		-> Schimbarea directorului 
- `newFile 	`-> Crează un fișier gol
- `newDir	`->  Crează un director gol
- `ls		`-> Listează fișierele din directorul curent
- `rm		`-> Șterge un fișier sau director
- `readText 	`-> Citireste continutul unui fisier text
- `run		`-> Rulareaza un  fisier executabil ( ./ )
+1.  `cd` 		-> Schimbarea directorului 
+1.  `newFile 	`-> Crează un fișier gol
+1.  `newDir	`->  Crează un director gol
+1.  `ls		`-> Listează fișierele din directorul curent
+1.  `rm		`-> Șterge un fișier sau director
+1.  `readText 	`-> Citireste continutul unui fisier text
+1.  `run		`-> Rulareaza un  fisier executabil ( ./ )
 
 Astfel vom implementa si codurile relevante ale codului cum ar fi:
 * 0.00 	-> EMPTY 
