@@ -17,3 +17,29 @@ Interacțiunea modelului CoAP este similară cu modelul client/server a protocol
 
 Protocolul CoAP` definește patru tipuri de mesaje: Confirmable, Non-confirmable, Ackownledgement, Reset. La un nivel simplificat cererile pot fi transferate atât în mesaje Confirmable cât și în mesaje non-confirmable, iar răspunsurile pot fi transmise atât prin intermediul acestora, cât și prin intermediul mesajului de Ackownledgement. Trimiterea răspunsului prin intermediul mesajului de Ackownledgement(Ack) poartă denumirea de “Piggybacked response”.
 ### Transmiterea mesajelor
+### Structura mesajelor
+
+Mesajele CoAP sunt codificate într-un format binar simplu.Mesajul începe cu un header fix de
+4 bytes iar apoi continuă cu o lungime variabilă a unui "Token" între 0 și 8 bytes, urmând
+apoi partea de opțiuni și "payload".
+
+În partea de header avem:
+*       Version: Un întreg fără semn pe 2 biți care indică versiunea protocolului CoAP.
+*       Type: Un întreg fără semn pe 2 biți care descrie tipul mesajului, Confirmabile (0), Non-confirmable (1),
+              Acknowledgement (2) sau Reset (3).
+*       Token Length: Un întreg fără semn pe 4 biți, care indică lungimea câmpului Token.
+*       Code: Un întreg fără semn pe 8 biți, unde primii 3 biți sunt cei mai semnificativi ( clasa ) iar ceilalți 5 sunt cei
+             mai nesemnificativi.În acest câmp se determina tipul mesajului, de exemplu 0.00 indică un mesaj gol.
+             Clase:
+             0 -> Method
+             2 -> Succes
+             4 -> Client Error
+             5 -> Server Error    
+             7 -> Signaling Code
+             Fiecare clasa are niște "metode", descrise prin cei 5 biți, de exemplu pentru clasa METHOD avem subclasele:
+             0-EMPTY,1-GET,2-POST.Pentru clasa SUCCES avem:1-CREATED,2-DELETED etc.        
+*       Message ID: Un întreg fără semn pe 16 biți care identifica dacă mesajele au fost duplicate și care faace legătură între
+               mesaje de tip Acknowledgement/Reset la mesaje de tip Confirmable/Non-Confirmable.
+In rest:                   
+*       Options: E un câmp pentru opțiuni.
+*       Payload: Parametru opțional cu o lungime nenula.
