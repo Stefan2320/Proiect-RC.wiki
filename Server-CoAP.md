@@ -55,16 +55,25 @@ Aplicatia in mare ar trebui sa arate in felul urmator:
 [![254302996-633370941169627-454498036553564388-n.png](https://i.postimg.cc/vTnqPW60/254302996-633370941169627-454498036553564388-n.png)](https://postimg.cc/JH150HxX)
 
 Interfata aplicatiei va avea optiunea de a alege tipul de comunicare(Confirmable sau Non-Confirmable), clientul va trimite cererile in format JSON catre server unde acestea vor fi preluate si prelucrate, in acest sens serverul va suporta comenzile urmatoare de Linux:
+* `cd` 		-> Schimbarea directorului 
+* `newFile 	`-> Crează un fișier gol
+* `newDir	`->  Crează un director gol
+* `ls		`-> Listează fișierele din directorul curent
+* `rm		`-> Șterge un fișier sau director
+* `readText 	`-> Citireste continutul unui fisier text
+* `run		`-> Rulareaza un  fisier executabil ( ./ )
+
+Astfel vom implementa si codurile relevante ale codului cum ar fi:
 * 0.00 	-> EMPTY 
-* 0.01	-> GET
-* 0.02	-> POST
-* 0.04	-> DELETE
+* 0.01	-> GET ( aici intra comanda ls)
+* 0.02	-> POST (aici intra comenzile newDir, newFile etc.)
+* 0.04	-> DELETE ( aici intra comanda rm)
 * 2.01	-> CREATED
 * 2.02	-> DELETED
 * 2.05	-> CONTENT
 * 4.00	-> BAD REQUEST
 * 5.01	-> NOT IMPLEMENTED
-* 0.21	-> EXECUTED(metoda speciala -> rularea unui fisier executabil)
-* 2.22  -> 
+* 0.21	-> EXECUTED(metoda speciala -> rularea unui fisier executabil, comanda run)
+* 2.21  -> CONFIRMEXEC(confirmare ca metoda speciala a fost executata)
 
 
