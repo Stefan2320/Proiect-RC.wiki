@@ -85,7 +85,7 @@ Protocolul CoAP foloseste metodele GET, PUT, POST si DELETE intr-o maniera simil
 Mesajele CoAP sunt codificate într-un format binar simplu.Mesajul începe cu un header fix de
 4 bytes iar apoi continuă cu o lungime variabilă a unui "Token" între 0 și 8 bytes, urmând
 apoi partea de opțiuni și "payload".
-
+[![snipi.png](https://i.postimg.cc/5tcw3ZmW/snipi.png)](https://postimg.cc/18HnR7Tv)
 În partea de header avem:
 *       Version: Un întreg fără semn pe 2 biți care indică versiunea protocolului CoAP.
 *       Type: Un întreg fără semn pe 2 biți care descrie tipul mesajului, Confirmabile (0), Non-confirmable (1),
@@ -139,4 +139,6 @@ Astfel vom implementa si codurile relevante ale codului cum ar fi:
 * 0.21	-> EXECUTED(metoda speciala -> rularea unui fisier executabil, comanda run)
 * 2.21  -> CONFIRMEXEC(confirmare ca metoda speciala a fost executata)
 
-
+Comandă specială "run" va rula un script cu extensia ".sh", astfel când se trimite cererea pentru executarea scriptului se trimite codul 0.21 (EXECUTED)
+iar dacă scriptul a fost rulat cu succes se va trimite un răspuns cu codul 2.21 (CONFIRMEXEC).
+Limbajul de programare utilizat pentru implementarea serverului va fi Python 3 iar interfață grafică (GUI) în PyQT5, prin care vom putea demonstra funcționalitatea proiectului nostru.
