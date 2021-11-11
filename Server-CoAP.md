@@ -87,11 +87,11 @@ Mesajele CoAP sunt codificate într-un format binar simplu. Mesajul începe cu u
 apoi partea de opțiuni și "payload".
 [![snipi.png](https://i.postimg.cc/5tcw3ZmW/snipi.png)](https://postimg.cc/18HnR7Tv)
 Header-ul conține:
+
 *       Version: Un întreg fără semn pe 2 biți care indică versiunea protocolului CoAP.
-*       Type: Un întreg fără semn pe 2 biți care descrie tipul mesajului, Confirmabile (0), Non-confirmable (1),
-              Acknowledgement (2) sau Reset (3).
+*       Type: Un întreg fără semn pe 2 biți care descrie tipul mesajului, Confirmabile (0), Non-confirmable (1), Acknowledgement (2) sau Reset (3).
 *       Token Length: Un întreg fără semn pe 4 biți, care indică lungimea câmpului Token.
- [![lvbwiev.png](https://i.postimg.cc/7LFJD7Rv/lvbwiev.png)](https://postimg.cc/t1z4N1yD)
+                              
 *       Code: Un întreg fără semn pe 8 biți, unde primii 3 biți sunt cei mai semnificativi (clasa ), iar ceilalți 5 sunt cei
              mai nesemnificativi. În acest câmp se determină tipul mesajului, de exemplu 0.00 indică un mesaj gol.
              Clase:
@@ -101,7 +101,8 @@ Header-ul conține:
              5 -> Server Error    
              7 -> Signaling Code
              Fiecare clasa are niște "metode", descrise prin cei 5 biți, de exemplu pentru clasa METHOD avem subclasele:
-             0-EMPTY,1-GET,2-POST.Pentru clasa SUCCES avem:1-CREATED,2-DELETED etc.        
+             0-EMPTY,1-GET,2-POST.Pentru clasa SUCCES avem:1-CREATED,2-DELETED etc. 
+ [![lvbwiev.png](https://i.postimg.cc/7LFJD7Rv/lvbwiev.png)](https://postimg.cc/t1z4N1yD)       
 *       Message ID: Un întreg fără semn pe 16 biți care identifică dacă mesajele au fost duplicate și care face identifică răspunsurile cu cererile corespondente.
 In rest:                   
 *       Options: E un câmp pentru opțiuni.
@@ -129,17 +130,17 @@ Prin intermediul interfeței aplicatiei clientul va avea optiunea de a alege tip
 1. `save `-   Salvează conținutul fișierului
 
 Astfel, vom avea următoarele coduri:
-* 0.00 	-> EMPTY 
-* 0.01	-> GET ( ex: comanda ls)
-* 0.02	-> POST ( ex: comenzile newDir, newFile etc.)
-* 0.04	-> DELETE ( ex: comanda rm)
-* 2.01	-> CREATED
-* 2.02	-> DELETED
-* 2.05	-> CONTENT
-* 4.00	-> BAD REQUEST
-* 5.01	-> NOT IMPLEMENTED
-* 0.21	-> EXECUTED(metoda speciala -> cod specific comenzii run care va rula un fișier executabil)
-* 2.21  -> CONFIRMEXEC(confirmare ca metoda speciala a fost executata)
+1.  `0.00` 	-> EMPTY 
+1.  `0.01	`-> GET ( ex: comanda ls)
+1.  `0.02`	-> POST ( ex: comenzile newDir, newFile etc.)
+1.  `0.04	`-> DELETE ( ex: comanda rm)
+1.  `2.01`	-> CREATED
+1.  `2.02	`-> DELETED
+1.  `2.05`	-> CONTENT
+1.  `4.00	`-> BAD REQUEST
+1.  `5.01`	-> NOT IMPLEMENTED
+1.  `0.21`	-> EXECUTED(metoda speciala -> cod specific comenzii run care va rula un fișier executabil)
+1.  `2.21`  -> CONFIRMEXEC(confirmare ca metoda speciala a fost executata)
 
 Comandă specială "run" va rula un script cu extensia ".sh". Astfel, când se trimite cererea pentru executarea scriptului, headerul cererii va conține codul 0.21 (EXECUTED). Dacă scriptul a fost rulat cu succes, atunci răspunsul va conține codul 2.21 (CONFIRMEXEC).
 Limbajul de programare utilizat pentru implementarea serverului va fi Python 3, iar interfață grafică (GUI) prin intermediul căreia vom putea demonstra funcționalitatea proiectului nostru va fi realizată în PyQT5.
