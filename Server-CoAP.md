@@ -34,7 +34,7 @@ Siguranta transmiterii mesajului este asigurata prin marcarea mesajului Confirma
 
  
 
-Mesajele pentru care nu este necesara confirmarea primirii de catre receptor(de exemplu fiecare masurare a unui stream de date de la un senzor) pot fi trimise ca mesaje Non-confirmable(NON). Pentru acestea nu se mai raspunde cu mesaj de Acknowledgement, insa campul Message ID inca exista pentru a se putea detecta mesajele duplicate. Cand receptorul nu este capabil sa proceseze mesajul Non-confirmable acesta va raspunde cu un mesaje de tip Reset(RST). 
+Mesajele pentru care nu este necesara confirmarea primirii de catre receptor(de exemplu fiecare măsurare a unui stream de date de la un senzor) pot fi trimise ca mesaje Non-confirmable(NON). Pentru acestea nu se mai raspunde cu mesaj de Acknowledgement, insa campul Message ID inca exista pentru a se putea detecta mesajele duplicate. Cand receptorul nu este capabil sa proceseze mesajul Non-confirmable acesta va raspunde cu un mesaje de tip Reset(RST). 
 
                         Client              Server
                            |                  |
@@ -46,11 +46,11 @@ Mesajele pentru care nu este necesara confirmarea primirii de catre receptor(de 
 
 ### Modelul cerere/raspuns 
 
-Mesajele transmise prin protocolul CoAP contin fie un Method Code, daca este vorba de o cerere, fie un Response Code, daca este vorba de un raspuns. Informatiile optionale se pot gasi in campul options. Un token este folosit pentru a identifica raspunsul cu cererea sa independent de mesaj. 
+Mesajele transmise prin protocolul CoAP contin fie un Method Code, daca este vorba de o cerere, fie un Response Code, dacă este vorba de un răspuns. Informatiile optionale se pot gasi in campul options. Un token este folosit pentru a identifica raspunsul cu cererea sa independent de mesaj. 
 
  
 
-Daca tipul cererii este Confirmable, iar procesarea este instanta, raspunsul poate fi transmis prin intermediul mesajului de Acknowledgement, acest procedeu numindu-se “piggybacked response”. 
+Daca tipul cererii este Confirmable, iar procesarea este instantă, raspunsul poate fi transmis prin intermediul mesajului de Acknowledgement, acest procedeu numindu-se “piggybacked response”. 
 
 Daca tipul cererii este Confirmable, insa procesarea nu se poate face instant, atunci se va raspunde cu un mesaj de Acknowledgement gol astfel incat clientul sa nu mai retrimita cererea, iar ulterior, cand procesarea este gata, serverul va trimite raspunsul catre client sub forma unui mesaj Confirmable, pentru care serverul va astepta inapoi un mesaj de Acknowledgement. Acest procedeu se numeste raspuns separat. 
 
@@ -82,18 +82,18 @@ Protocolul CoAP foloseste metodele GET, PUT, POST si DELETE intr-o maniera simil
 
 ### Structura mesajelor
 
-Mesajele CoAP sunt codificate într-un format binar simplu.Mesajul începe cu un header fix de
-4 bytes iar apoi continuă cu o lungime variabilă a unui "Token" între 0 și 8 bytes, urmând
+Mesajele CoAP sunt codificate într-un format binar simplu. Mesajul începe cu un header fix de
+4 bytes, iar apoi continuă cu o lungime variabilă a unui "Token" între 0 și 8 bytes, urmând
 apoi partea de opțiuni și "payload".
 [![snipi.png](https://i.postimg.cc/5tcw3ZmW/snipi.png)](https://postimg.cc/18HnR7Tv)
-În partea de header avem:
+Header-ul conține:
 *       Version: Un întreg fără semn pe 2 biți care indică versiunea protocolului CoAP.
 *       Type: Un întreg fără semn pe 2 biți care descrie tipul mesajului, Confirmabile (0), Non-confirmable (1),
               Acknowledgement (2) sau Reset (3).
 *       Token Length: Un întreg fără semn pe 4 biți, care indică lungimea câmpului Token.
  [![lvbwiev.png](https://i.postimg.cc/7LFJD7Rv/lvbwiev.png)](https://postimg.cc/t1z4N1yD)
-*       Code: Un întreg fără semn pe 8 biți, unde primii 3 biți sunt cei mai semnificativi ( clasa ) iar ceilalți 5 sunt cei
-             mai nesemnificativi.În acest câmp se determina tipul mesajului, de exemplu 0.00 indică un mesaj gol.
+*       Code: Un întreg fără semn pe 8 biți, unde primii 3 biți sunt cei mai semnificativi (clasa ), iar ceilalți 5 sunt cei
+             mai nesemnificativi. În acest câmp se determină tipul mesajului, de exemplu 0.00 indică un mesaj gol.
              Clase:
              0 -> Method
              2 -> Succes
@@ -102,46 +102,50 @@ apoi partea de opțiuni și "payload".
              7 -> Signaling Code
              Fiecare clasa are niște "metode", descrise prin cei 5 biți, de exemplu pentru clasa METHOD avem subclasele:
              0-EMPTY,1-GET,2-POST.Pentru clasa SUCCES avem:1-CREATED,2-DELETED etc.        
-*       Message ID: Un întreg fără semn pe 16 biți care identifica dacă mesajele au fost duplicate și care faace legătură între
-               mesaje de tip Acknowledgement/Reset la mesaje de tip Confirmable/Non-Confirmable.
+*       Message ID: Un întreg fără semn pe 16 biți care identifică dacă mesajele au fost duplicate și care face identifică răspunsurile cu cererile corespondente.
 In rest:                   
 *       Options: E un câmp pentru opțiuni.
 *       Payload: Parametru opțional cu o lungime nenula.
 
 ### Sistemul de fisiere
-Noi in acest proiect la RC ne propunem sa comunicam cu un client de tip CoAP, ideea de baza ar fi ca noi sa primim niste comenzi de Linux din partea clientului iar noi sa executam acele comenzi in sistemul nostru de fisiere(browser File System).
-Propunem ca partea de fisiere a serverului sa fie ca cel de pe Windows, un exemplu ar fi:
+Prin acest proiect ne propunem sa comunicăm cu un client de tip CoAP, server-ul primind comenzi Linux din partea clientului, urmând ca apoi să execute acele comenzi în sistemul nostru de fisiere(browser File System).
+Un exemplu de sistem de fișiere ar fi:
 
 [![Browser-FS.png](https://i.postimg.cc/2j1PbW3b/Browser-FS.png)](https://postimg.cc/4nT8jm6s)
 
-Aplicatia in mare ar trebui sa arate in felul urmator:
+Arhitectura aplicației este următoarea:
 
 [![254302996-633370941169627-454498036553564388-n.png](https://i.postimg.cc/vTnqPW60/254302996-633370941169627-454498036553564388-n.png)](https://postimg.cc/JH150HxX)
 
-Interfata aplicatiei va avea optiunea de a alege tipul de comunicare(Confirmable sau Non-Confirmable), clientul va trimite cererile in format JSON catre server unde acestea vor fi preluate si prelucrate, in acest sens serverul va suporta comenzile urmatoare de Linux:
+Prin intermediul interfeței aplicatiei clientul va avea optiunea de a alege tipul de comunicare(Confirmable sau Non-Confirmable), apoi va trimite cererile in format JSON către server, unde acestea vor fi preluate si prelucrate. Astfel, serverul va suporta următoarele comenzi Linux:
 1.  `cd` 		-> Schimbarea directorului 
 1.  `newFile 	`-> Crează un fișier gol
 1.  `newDir	`->  Crează un director gol
 1.  `ls		`-> Listează fișierele din directorul curent
 1.  `rm		`-> Șterge un fișier sau director
-1.  `readText 	`-> Citireste continutul unui fisier text
-1.  `run		`-> Rulareaza un  fisier executabil ( ./ )
-1. `open` - deschidere si editare fișierului  
-1. `save `- salvare fișierului   
+1.  `readText 	`-> Citește conținutul unui fișier text
+1.  `run		`-> Rulează un  fisier executabil ( ./ )
+1. `open` - Deschide si editează fișierul
+1. `save `-   Salvează conținutul fișierului
 
-Astfel vom implementa si codurile relevante ale codului cum ar fi:
+Astfel, vom avea următoarele coduri:
 * 0.00 	-> EMPTY 
-* 0.01	-> GET ( aici intra comanda ls)
-* 0.02	-> POST (aici intra comenzile newDir, newFile etc.)
-* 0.04	-> DELETE ( aici intra comanda rm)
+* 0.01	-> GET ( ex: comanda ls)
+* 0.02	-> POST ( ex: comenzile newDir, newFile etc.)
+* 0.04	-> DELETE ( ex: comanda rm)
 * 2.01	-> CREATED
 * 2.02	-> DELETED
 * 2.05	-> CONTENT
 * 4.00	-> BAD REQUEST
 * 5.01	-> NOT IMPLEMENTED
-* 0.21	-> EXECUTED(metoda speciala -> rularea unui fisier executabil, comanda run)
+* 0.21	-> EXECUTED(metoda speciala -> cod specific comenzii run care va rula un fișier executabil)
 * 2.21  -> CONFIRMEXEC(confirmare ca metoda speciala a fost executata)
 
-Comandă specială "run" va rula un script cu extensia ".sh", astfel când se trimite cererea pentru executarea scriptului se trimite codul 0.21 (EXECUTED)
-iar dacă scriptul a fost rulat cu succes se va trimite un răspuns cu codul 2.21 (CONFIRMEXEC).
-Limbajul de programare utilizat pentru implementarea serverului va fi Python 3 iar interfață grafică (GUI) în PyQT5, prin care vom putea demonstra funcționalitatea proiectului nostru.
+Comandă specială "run" va rula un script cu extensia ".sh". Astfel, când se trimite cererea pentru executarea scriptului, headerul cererii va conține codul 0.21 (EXECUTED). Dacă scriptul a fost rulat cu succes, atunci răspunsul va conține codul 2.21 (CONFIRMEXEC).
+Limbajul de programare utilizat pentru implementarea serverului va fi Python 3, iar interfață grafică (GUI) prin intermediul căreia vom putea demonstra funcționalitatea proiectului nostru va fi realizată în PyQT5.
+
+### Bibliografie:
+* https://datatracker.ietf.org/doc/html/rfc7252?fbclid=IwAR1gL4EMf7E_dmlpV5m3JQnZeo3NX2hmaN28N4H-0xnU56TqV5ictNP1I0k#page-10
+* https://en.wikipedia.org/wiki/Constrained_Application_Protocol
+* https://www.iotforall.com/coap-a-smart-solution-enabling-m2m-applications
+* https://radiocrafts.com/technologies/coap-constrained-application-protocol/
