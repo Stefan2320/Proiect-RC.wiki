@@ -91,6 +91,7 @@ apoi partea de opțiuni și "payload".
 *       Type: Un întreg fără semn pe 2 biți care descrie tipul mesajului, Confirmabile (0), Non-confirmable (1),
               Acknowledgement (2) sau Reset (3).
 *       Token Length: Un întreg fără semn pe 4 biți, care indică lungimea câmpului Token.
+[![snipi.png](https://i.postimg.cc/5tcw3ZmW/snipi.png)](https://postimg.cc/18HnR7Tv)
 *       Code: Un întreg fără semn pe 8 biți, unde primii 3 biți sunt cei mai semnificativi ( clasa ) iar ceilalți 5 sunt cei
              mai nesemnificativi.În acest câmp se determina tipul mesajului, de exemplu 0.00 indică un mesaj gol.
              Clase:
