@@ -125,6 +125,8 @@ Interfata aplicatiei va avea optiunea de a alege tipul de comunicare(Confirmable
 1.  `rm		`-> Șterge un fișier sau director
 1.  `readText 	`-> Citireste continutul unui fisier text
 1.  `run		`-> Rulareaza un  fisier executabil ( ./ )
+1. `open` - deschidere si editare fișierului  
+1. `save `- salvare fișierului   
 
 Astfel vom implementa si codurile relevante ale codului cum ar fi:
 * 0.00 	-> EMPTY 
