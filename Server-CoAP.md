@@ -16,3 +16,4 @@ Protoculul CoAp are următoarele caracteristici:
 Interacțiunea modelului CoAP este similară cu modelul client/server a protocolului HTTP(The Hypertext Transfer Protocol). O cerere CoAP este echivalentul unei cereri HTTP și este trimisă serverului de către client cu scopul accesării unei resurse(folosindu-se un "Method Code"). Că urmare, serverul trimite un răspuns clientului prin intermediul unui "Response Code".`
 
 Protocolul CoAP` definește patru tipuri de mesaje: Confirmable, Non-confirmable, Ackownledgement, Reset. La un nivel simplificat cererile pot fi transferate atât în mesaje Confirmable cât și în mesaje non-confirmable, iar răspunsurile pot fi transmise atât prin intermediul acestora, cât și prin intermediul mesajului de Ackownledgement. Trimiterea răspunsului prin intermediul mesajului de Ackownledgement(Ack) poartă denumirea de “Piggybacked response”.
+### Transmiterea mesajelor
