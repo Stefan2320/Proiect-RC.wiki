@@ -43,3 +43,9 @@ apoi partea de opțiuni și "payload".
 In rest:                   
 *       Options: E un câmp pentru opțiuni.
 *       Payload: Parametru opțional cu o lungime nenula.
+
+### Sistemul de fisiere
+Noi in acest proiect la RC ne propunem sa comunicam cu un client de tip CoAP, ideea de baza ar fi ca noi sa primim niste comenzi de Linux din partea clientului iar noi sa executam acele comenzi in sistemul nostru de fisiere(browser File System).
+Propunem ca partea de fisiere a serverului sa fie ca cel de pe Windows, un exemplu ar fi:
+
+
