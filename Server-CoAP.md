@@ -48,4 +48,23 @@ In rest:
 Noi in acest proiect la RC ne propunem sa comunicam cu un client de tip CoAP, ideea de baza ar fi ca noi sa primim niste comenzi de Linux din partea clientului iar noi sa executam acele comenzi in sistemul nostru de fisiere(browser File System).
 Propunem ca partea de fisiere a serverului sa fie ca cel de pe Windows, un exemplu ar fi:
 
+[![Browser-FS.png](https://i.postimg.cc/2j1PbW3b/Browser-FS.png)](https://postimg.cc/4nT8jm6s)
+
+Aplicatia in mare ar trebui sa arate in felul urmator:
+
+[![254302996-633370941169627-454498036553564388-n.png](https://i.postimg.cc/vTnqPW60/254302996-633370941169627-454498036553564388-n.png)](https://postimg.cc/JH150HxX)
+
+Interfata aplicatiei va avea optiunea de a alege tipul de comunicare(Confirmable sau Non-Confirmable), clientul va trimite cererile in format JSON catre server unde acestea vor fi preluate si prelucrate, in acest sens serverul va suporta comenzile urmatoare de Linux:
+* 0.00 	-> EMPTY 
+* 0.01	-> GET
+* 0.02	-> POST
+* 0.04	-> DELETE
+* 2.01	-> CREATED
+* 2.02	-> DELETED
+* 2.05	-> CONTENT
+* 4.00	-> BAD REQUEST
+* 5.01	-> NOT IMPLEMENTED
+* 0.21	-> EXECUTED(metoda speciala -> rularea unui fisier executabil)
+* 2.22  -> 
+
 
