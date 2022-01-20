@@ -85,8 +85,20 @@ Protocolul CoAP foloseste metodele GET, PUT, POST si DELETE intr-o maniera simil
 Mesajele CoAP sunt codificate într-un format binar simplu. Mesajul începe cu un header fix de
 4 bytes, iar apoi continuă cu o lungime variabilă a unui "Token" între 0 și 8 bytes, urmând
 apoi partea de opțiuni și "payload".
-[![snipi.png](https://i.postimg.cc/5tcw3ZmW/snipi.png)](https://postimg.cc/18HnR7Tv)
+
 Header-ul conține:
+
+    0                   1                   2                   3
+    0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |Ver| T |  TKL  |      Code     |          Message ID           |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |   Token (if any, TKL bytes) ...
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |   Options (if any) ...
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |1 1 1 1 1 1 1 1|    Payload (if any) ...
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 
 *       Version: Un întreg fără semn pe 2 biți care indică versiunea protocolului CoAP.
 *       Type: Un întreg fără semn pe 2 biți care descrie tipul mesajului, Confirmabile (0), Non-confirmable (1), Acknowledgement (2) sau Reset (3).
@@ -99,10 +111,8 @@ Header-ul conține:
              2 -> Succes
              4 -> Client Error
              5 -> Server Error    
-             7 -> Signaling Code
              Fiecare clasa are niște "metode", descrise prin cei 5 biți, de exemplu pentru clasa METHOD avem subclasele:
-             0-EMPTY,1-GET,2-POST.Pentru clasa SUCCES avem:1-CREATED,2-DELETED etc. 
- [![lvbwiev.png](https://i.postimg.cc/7LFJD7Rv/lvbwiev.png)](https://postimg.cc/t1z4N1yD)       
+             0-EMPTY,1-GET,2-POST.Pentru clasa SUCCES avem:1-CREATED,2-DELETED etc.      
 *       Message ID: Un întreg fără semn pe 16 biți care identifică dacă mesajele au fost duplicate și care face identifică răspunsurile cu cererile corespondente.
 In rest:                   
 *       Options: E un câmp pentru opțiuni.
@@ -110,40 +120,70 @@ In rest:
 
 ### Sistemul de fisiere
 Prin acest proiect ne propunem sa comunicăm cu un client de tip CoAP, server-ul primind comenzi Linux din partea clientului, urmând ca apoi să execute acele comenzi în sistemul nostru de fisiere(browser File System).
-Un exemplu de sistem de fișiere ar fi:
-
-[![Browser-FS.png](https://i.postimg.cc/2j1PbW3b/Browser-FS.png)](https://postimg.cc/4nT8jm6s)
 
 Arhitectura aplicației este următoarea:
 
-[![254302996-633370941169627-454498036553564388-n.png](https://i.postimg.cc/vTnqPW60/254302996-633370941169627-454498036553564388-n.png)](https://postimg.cc/JH150HxX)
+![](https://github.com/Stefan2320/Proiect-RC/blob/main/Arhitectura.PNG)
 
-Prin intermediul interfeței aplicatiei clientul va avea optiunea de a alege tipul de comunicare(Confirmable sau Non-Confirmable), apoi va trimite cererile in format JSON către server, unde acestea vor fi preluate si prelucrate. Astfel, serverul va suporta următoarele comenzi Linux:
-1.  `cd` 		-> Schimbarea directorului 
-1.  `newFile 	`-> Crează un fișier gol
-1.  `newDir	`->  Crează un director gol
-1.  `ls		`-> Listează fișierele din directorul curent
-1.  `rm		`-> Șterge un fișier sau director
-1.  `readText 	`-> Citește conținutul unui fișier text
-1.  `run		`-> Rulează un  fisier executabil ( ./ )
-1. `open` - Deschide si editează fișierul
-1. `save `-   Salvează conținutul fișierului
+Comenzile propriu-zise pe care ne-am propus sa le implementam sunt:
+cd 	-> schimbarea directorului curent
+ls	-> listarea fisierelor din directorul current
+pwd	-> afisarea caii curente (de la Root pana la folderul current)
+msg	-> transmiterea unui mesaj text serverului
+readText -> citirea continutului unui fisier
+run	-> rularea unui fisier executabil   (metoda speciala)
+newFile -> crearea unui nou fisier
+newDir	-> crearea unui nou director
+rm	-> sterge un fisier sau un director
+copy	-> copierea unui fisier
+paste	-> lipirea fisierului salvat de comanda copy la calea actuala
+write	-> rescrierea unui fisier text
+append 	-> scrierea in continuarea unui fisier text
 
-Astfel, vom avea următoarele coduri:
-1.  `0.00` 	-> EMPTY 
-1.  `0.01	`-> GET ( ex: comanda ls)
-1.  `0.02`	-> POST ( ex: comenzile newDir, newFile etc.)
-1.  `0.04	`-> DELETE ( ex: comanda rm)
-1.  `2.01`	-> CREATED
-1.  `2.02	`-> DELETED
-1.  `2.05`	-> CONTENT
-1.  `4.00	`-> BAD REQUEST
-1.  `5.01`	-> NOT IMPLEMENTED
-1.  `0.21`	-> EXECUTED(metoda speciala -> cod specific comenzii run care va rula un fișier executabil)
-1.  `2.21`  -> CONFIRMEXEC(confirmare ca metoda speciala a fost executata)
+Ne propunem, de asemenea, sa utilizam urmatoarele coduri (specifice CoAP):
+0.00 	-> EMPTY (mesaj fara continut)
+0.01	-> GET
+0.02	-> POST
+0.04	-> DELETE
+0.21	-> RUN (metoda speciala -> rularea unui fisier executabil)
+0.22    -> REGISTER
+0.23 	-> MESSAGE
+2.01	-> Created
+2.02	-> Deleted
+2.05	-> Content
+2.21	-> ConfirmExec
+4.00	-> Bad Request
+5.01	-> Not implemented
 
-Comandă specială "run" va rula un script cu extensia ".sh". Astfel, când se trimite cererea pentru executarea scriptului, headerul cererii va conține codul 0.21 (EXECUTED). Dacă scriptul a fost rulat cu succes, atunci răspunsul va conține codul 2.21 (CONFIRMEXEC).
-Limbajul de programare utilizat pentru implementarea serverului va fi Python 3, iar interfață grafică (GUI) prin intermediul căreia vom putea demonstra funcționalitatea proiectului nostru va fi realizată în PyQT5.
+Comandă specială "run" va rula un script cu extensia ".bat". Dacă scriptul a fost rulat cu succes, atunci răspunsul va conține codul 2.21 (CONFIRMEXEC).
+
+Proiectul va fi dezvoltat folosind limbajul Python3 care ne va pune la dispozitie modulele “sockets”, pentru transmiterea pachetelor UDP si “os”.
+De asemenea, se va folosi PyQt5 pentru crearea interfetei grafice, care va oferi multiple optiuni clientului in ceea ce priveste tipul requestului, selectarea mecanismului de comunicatie cu/fara confirmare, alegerea continutului mesajului si vizualizarea raspunsurilor primite din partea serverului.
+
+### Detalii de implementare
+Programul adauga o metoda speciala numita REGISTER careia ii va fi asociata method code-ul 0.22. In momentul in care serverul primeste un pachet cu acest cod de raspuns, el va sti ca primeste o cerere de inregistrare a unui nou user. Serverul retine conturile intr-un fisier text cu formatul “username=parola”. Daca contul este deja inregistrat in fisier, serverul va trimite un raspuns corespunzator clientului. Altfel, contul va fi introdus pe o linie noua daca respecta cerintele impuse de server. In momentul in care un utilizator trimite un mesaj de request, serverul verifica in baza lor de date daca user-ul respectiv exista sau nu.
+
+Mesajele vor fi trimise cu ajutorul modului socket, ce detine functia sendto() catre celalalt capat al liniei. Formatul ales este “latin-1”, pentru ca acesta este interpretat corect de catre wireshark (spre deosebire de “UTF-8” si alte formate similare). Mesajul este impartit pe octeti, iar la primire, functia .receive() retine intr-un string de octeti toata informatia.  Informatia astfel obtinuta trebuie prelucrata pe bucati: header-ul, respective payload-ul.
+
+Payload-ul a fost ales de comun acord de catre server si client:
+
+JSON-ul trimis de catre client are o structura formata din 5 campuri, de tipul:
+{ 
+	“username” : “Tudisie” ,
+	“password” : “matiz4life” ,
+	“command” : “ls” , 
+	“parameters” : “-l” ,
+	“timestamp” : “05/12/2021 – 13:11”
+} 
+
+JSON-ul trimis de catre  server are o structura formata din 3 campuri:
+
+{ 
+	“content” : “fisier.txt folder …” ,
+	“error : “Eroare: Cerere refuzata ,
+	“command” : “ls”
+} 
+
 
 ### Bibliografie:
 * https://datatracker.ietf.org/doc/html/rfc7252?fbclid=IwAR1gL4EMf7E_dmlpV5m3JQnZeo3NX2hmaN28N4H-0xnU56TqV5ictNP1I0k#page-10
